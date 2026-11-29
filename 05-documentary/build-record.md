@@ -17,7 +17,8 @@ This file is a record of work, not of results. Nothing here counts as test evide
 | Pocket booklet: size tests, then the visual prototype (now 4 × 5 in) | Claude canvas "Bear With Me Booklet" · [link](https://claude.ai/artifact/WjvMwAVCQt9uuJjJXfAK9i) | `03-design/guidebook/` when approved |
 | Booklet QR link (stable address the printed QR opens) | Public repo `jessboydd/bear-with-me`, live at https://jessboydd.github.io/bear-with-me/ | QR files in that repo's `qr/` folder |
 | Standalone Ask the Bear app (no Claude account needed) | Public repo `jessboydd/bear-with-me`, `app/` and `api/` · demo at https://jessboydd.github.io/bear-with-me/app/ once merged | Same repo |
-| Session records (prompts, testing, iteration, Jessica's judgment, conversation) | — | `05-documentary/session-records/` (Oct 13–25, Oct 30–31, Oct 26 – Nov 8, and Nov 1–8 final test kit PDFs) |
+| Session records (prompts, testing, iteration, Jessica's judgment, conversation) | — | `05-documentary/session-records/` (Oct 13–25, Oct 30–31, Oct 26 – Nov 8, Nov 1–8 final test kit, and Nov 22 PDFs) |
+| Oct 30 RAV4 manual review: verification record | Public repo `jessboydd/bear-with-me`, `docs/verification/2026-10-30-rav4-manual-review.md` | `05-documentary/session-records/Bear-With-Me-RAV4-Manual-Verification-Oct-30-2026.pdf` |
 
 The Claude links are private to Jessica until shared.
 
@@ -193,6 +194,10 @@ The Claude links are private to Jessica until shared.
 **Still to verify**
 - Flashing check engine "treat like red"; oil color meanings; staying in the car vs. getting out on a busy road; what counts as "cold" tires; QR scan at printed size.
 
+**Verification record (written Nov 22)**
+- No record of the app side of this review was written at the time, so one was rebuilt from the `bear-with-me` repo history (pull request #3): each light's exact facts before Oct 30, after it, and now, with later changes listed separately. Saved as `05-documentary/session-records/Bear-With-Me-RAV4-Manual-Verification-Oct-30-2026.pdf`.
+- Not recorded and still open: which manual page backs up each light, the manual's edition, and who checked what. Until those are filled in, this supports "reviewed against the RAV4 manual on Oct 30," not a page-by-page check.
+
 **Documentary moments**
 - Turning the key to ON in the RAV4 and photographing every light at once: the manual's system check, used as research.
 - Finding that the booklet said "head somewhere safe" where Toyota says "stop immediately."
@@ -264,6 +269,41 @@ The Claude links are private to Jessica until shared.
 
 **Decisions (Jessica) and why**
 - Her Round 1 kit told facilitators to "verify guidance with car manual and credible sources" and named NHTSA TireWise and AAA, but the final kit had dropped the line and no links had been saved anywhere. She asked for it back, with links.
+
+---
+
+## 2026-11-22 · Self-tests, safety fixes and live retesting
+
+Full log: `05-documentary/session-records/Bear-With-Me-Build-Log-Nov-22-2026.pdf` (Build Log Part 2, 16 pages: timeline, decisions, test runs, screenshots, and Jessica's prompts in order).
+
+**Made**
+- Jessica ran four self-tests on the live app (red oil-pressure light, low tire pressure light, high-beam indicator, blurry dashboard photo). Claude reviewed the code against her findings and proposed changes before touching anything.
+- **Urgency:** stop label is now STOP SAFELY NOW; a new STOP & CHECK level for stopping to look (the tire light) as opposed to stopping to drive no further. A light's urgency only comes down when the driver reports a change and the bear agrees.
+- **Safety backstop:** the app itself now spots emergencies in what the driver types (smoke, fuel smell, a crash, someone hurt, failing brakes) and tells 911 situations apart from stop-driving ones. It ignores negated, hypothetical, past, quoted and resolved statements ("I don't smell gas," "I was in an accident last year").
+- **Tire advice:** measure all four with a gauge and compare to the door sticker or manual; roadside help when it isn't safe; no spare by default; a nearby pump may be fine after measuring, never promised.
+- **Replies:** the reply limit was raised so answers no longer cut off; the bear knows what's on screen and doesn't repeat it; no blanket "don't touch your controls" while driving.
+- **Testing:** free checks before every push, then live comparison runs (5 runs × 7 scenarios) of the old and new versions on a separate testing key. Final run: 0 of 70 replies cut off; all four findings fixed.
+- Live in three steps: pull requests #12 (reply limit), #13 and #14 in `bear-with-me`.
+
+**Decisions (Jessica) and why**
+- Review first, no code changes until agreed, so every change was something she had approved.
+- STOP SAFELY NOW over the booklet's STOP SOON, after checking how each stop light differs.
+- Rejected Claude's first tire proposal to allow driving a few PSI low: advice must come from measuring and the car's own number.
+- Left the printed booklet unchanged (her professor's advice); the app may be more cautious, and differences are flagged.
+- A context-sensitive backstop, tested for false alarms as well as real emergencies.
+- API key never in chat or the repo; a separate testing key, deleted afterward.
+- Steady check engine light: Check soon, matching the booklet, over the bear's stricter choice.
+- The log written only after implementation and retesting, without claiming a test with the full RAV4 manual.
+
+**Learned / still to do**
+- Live runs caught Claude's own mistakes, such as a round-2 rule that kept high beams on behind another car, and roadside wording that made replies too long.
+- 20 of 70 replies ran a little over the word limit (minor).
+- Jessica to retest the four self-tests by hand on the live app; the Claude version of Ask the Bear is behind the live app.
+
+**Documentary moments**
+- The red oil light screenshot before and after: "should I keep driving?" now gets STOP SAFELY NOW and the pull-over steps.
+- Rejecting the "a few PSI low is fine" rule.
+- Side-by-side run reports: the same seven scenarios, the old version against the new.
 
 ---
 
